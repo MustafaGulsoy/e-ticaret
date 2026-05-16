@@ -1,0 +1,20 @@
+services:
+  backend:
+    image: mustafagulsoy/trendyol-backend:latest
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ConnectionStrings__Default=Data Source=/app/data/trendyol.db
+    volumes:
+      - db_data:/app/data
+    restart: unless-stopped
+
+  frontend:
+    image: mustafagulsoy/trendyol-frontend:latest
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  db_data:

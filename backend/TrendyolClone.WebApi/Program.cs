@@ -13,7 +13,8 @@ builder.Services.AddSwaggerGen();
 builder.Services.AddCors(o =>
     o.AddDefaultPolicy(p => p.AllowAnyOrigin().AllowAnyMethod().AllowAnyHeader()));
 
-builder.Services.AddPersistence("Data Source=trendyol.db");
+var connectionString = builder.Configuration.GetConnectionString("Default") ?? "Data Source=trendyol.db";
+builder.Services.AddPersistence(connectionString);
 builder.Services.AddHttpClient("Gemini");
 
 builder.Services.AddScoped<AuthService>();
