@@ -1,0 +1,9 @@
+namespace TrendyolClone.Domain.Entities;
+
+public class UserSettings
+{
+    public Guid UserId { get; set; }
+    public string GeminiApiKey { get; set; } = string.Empty;
+    public string GeminiModel { get; set; } = "gemini-2.0-flash";
+    public User User { get; set; } = null!;
+}
